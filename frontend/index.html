@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentX — Your AI Powerhouse</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ====== NAVBAR ====== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <div class="logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">AgentX</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#agents">Agents</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#demo">Live Demo</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="lang-switcher">
+        <button class="lang-btn" onclick="toggleLangMenu()">🌐 <span id="currentLang">EN</span> ▾</button>
+        <div class="lang-menu" id="langMenu">
+          <div class="lang-item" onclick="setLang('en','EN')">🇺🇸 English</div>
+          <div class="lang-item" onclick="setLang('ur','اردو')">🇵🇰 اردو</div>
+          <div class="lang-item" onclick="setLang('ar','AR')">🇸🇦 Arabic</div>
+          <div class="lang-item" onclick="setLang('fr','FR')">🇫🇷 Français</div>
+          <div class="lang-item" onclick="setLang('de','DE')">🇩🇪 Deutsch</div>
+          <div class="lang-item" onclick="setLang('es','ES')">🇪🇸 Español</div>
+          <div class="lang-item" onclick="setLang('zh','中文')">🇨🇳 中文</div>
+          <div class="lang-item" onclick="setLang('hi','HI')">🇮🇳 हिन्दी</div>
+          <div class="lang-item" onclick="setLang('tr','TR')">🇹🇷 Türkçe</div>
+          <div class="lang-item" onclick="setLang('ru','RU')">🇷🇺 Русский</div>
+        </div>
+      </div>
+      <button class="btn-ghost">Login</button>
+      <button class="btn-primary" onclick="scrollToDemo()">Try Free</button>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()"><i class="fa fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="grid-overlay"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="pulse-dot"></span> Live AI Agents — Active Now
+    </div>
+    <h1 class="hero-title">
+      Your Personal<br/>
+      <span class="gradient-text">AI Agent Army</span><br/>
+      Works 24/7
+    </h1>
+    <p class="hero-sub">
+      Automate anything. Research, write, code, analyze, schedule — 
+      deploy AI agents that actually get things done while you sleep.
+    </p>
+    <div class="hero-buttons">
+      <button class="btn-hero" onclick="scrollToDemo()">
+        <i class="fa fa-bolt"></i> Start for Free
+      </button>
+      <button class="btn-hero-ghost" onclick="scrollToDemo()">
+        <i class="fa fa-play"></i> Watch Demo
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" data-target="50000">0</span><span class="stat-label">Active Users</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num" data-target="2000000">0</span><span class="stat-label">Tasks Done</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num" data-target="99">0</span><span class="stat-label">% Uptime</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="agent-grid">
+      <div class="agent-card floating" style="--delay:0s">
+        <div class="agent-icon">🔍</div>
+        <div class="agent-name">Research Agent</div>
+        <div class="agent-status active">Running</div>
+      </div>
+      <div class="agent-card floating" style="--delay:0.3s">
+        <div class="agent-icon">✍️</div>
+        <div class="agent-name">Writer Agent</div>
+        <div class="agent-status active">Running</div>
+      </div>
+      <div class="agent-card floating" style="--delay:0.6s">
+        <div class="agent-icon">💻</div>
+        <div class="agent-name">Coder Agent</div>
+        <div class="agent-status idle">Idle</div>
+      </div>
+      <div class="agent-card floating" style="--delay:0.9s">
+        <div class="agent-icon">📊</div>
+        <div class="agent-name">Analyst Agent</div>
+        <div class="agent-status active">Running</div>
+      </div>
+      <div class="agent-card floating" style="--delay:1.2s">
+        <div class="agent-icon">📱</div>
+        <div class="agent-name">Social Agent</div>
+        <div class="agent-status active">Running</div>
+      </div>
+      <div class="agent-card floating" style="--delay:1.5s">
+        <div class="agent-icon">📧</div>
+        <div class="agent-name">Email Agent</div>
+        <div class="agent-status idle">Idle</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FEATURES ====== -->
+<section class="features" id="features">
+  <div class="section-header">
+    <span class="section-tag">⚡ FEATURES</span>
+    <h2>Everything You Need<br/><span class="gradient-text">In One Platform</span></h2>
+    <p>No switching between tools. One AI agent hub rules them all.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card card-large">
+      <div class="feature-icon-big">🧠</div>
+      <h3>Multi-Agent Orchestration</h3>
+      <p>Deploy multiple AI agents simultaneously. They collaborate, share context, and complete complex workflows without human input.</p>
+      <div class="feature-tag">Most Popular</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔗</div>
+      <h3>100+ Integrations</h3>
+      <p>Connect to Slack, Gmail, GitHub, Notion, Zapier, and 95+ more apps instantly.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🛡️</div>
+      <h3>Enterprise Security</h3>
+      <p>End-to-end encryption, SOC 2 compliant, GDPR ready. Your data stays yours.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3>Real-Time Execution</h3>
+      <p>Agents respond in milliseconds. Watch them work live in your dashboard.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📈</div>
+      <h3>Analytics & Logs</h3>
+      <p>Full audit trail. See exactly what every agent did, when, and why.</p>
+    </div>
+    <div class="feature-card card-wide">
+      <div class="feature-icon">🎯</div>
+      <h3>Custom Agent Builder</h3>
+      <p>No code needed. Build your own agent with drag-and-drop. Define goals, tools, memory, and behavior — deploy in 60 seconds.</p>
+      <button class="btn-small">Build Your Agent →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ====== AGENT TYPES ====== -->
+<section class="agents" id="agents">
+  <div class="section-header">
+    <span class="section-tag">🤖 AGENT TYPES</span>
+    <h2>Pick Your <span class="gradient-text">AI Agents</span></h2>
+    <p>Specialized agents for every task you can imagine.</p>
+  </div>
+  <div class="agents-tabs">
+    <button class="tab-btn active" onclick="switchTab('research')">Research</button>
+    <button class="tab-btn" onclick="switchTab('content')">Content</button>
+    <button class="tab-btn" onclick="switchTab('code')">Code</button>
+    <button class="tab-btn" onclick="switchTab('social')">Social</button>
+    <button class="tab-btn" onclick="switchTab('email')">Email</button>
+  </div>
+  <div class="agent-showcase" id="agentShowcase">
+    <div class="showcase-left">
+      <div class="showcase-icon">🔍</div>
+      <h3 id="agentTitle">Research Agent</h3>
+      <p id="agentDesc">Scans the web, reads documents, extracts key insights and compiles comprehensive research reports — fully automatically.</p>
+      <ul class="agent-features" id="agentFeatures">
+        <li><i class="fa fa-check"></i> Web scraping & summarization</li>
+        <li><i class="fa fa-check"></i> PDF & document reading</li>
+        <li><i class="fa fa-check"></i> Competitor analysis</li>
+        <li><i class="fa fa-check"></i> Citation & source tracking</li>
+      </ul>
+      <button class="btn-primary">Deploy Agent →</button>
+    </div>
+    <div class="showcase-right">
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="t-dot red"></span>
+          <span class="t-dot yellow"></span>
+          <span class="t-dot green"></span>
+          <span class="t-title">agent_research.log</span>
+        </div>
+        <div class="terminal-body" id="terminalBody">
+          <div class="t-line"><span class="t-time">[00:01]</span> <span class="t-agent">ResearchAgent</span> → Task received</div>
+          <div class="t-line"><span class="t-time">[00:02]</span> <span class="t-cmd">Searching</span> web for query...</div>
+          <div class="t-line"><span class="t-time">[00:04]</span> <span class="t-cmd">Found</span> 47 relevant sources</div>
+          <div class="t-line"><span class="t-time">[00:08]</span> <span class="t-cmd">Reading</span> top 12 articles...</div>
+          <div class="t-line"><span class="t-time">[00:15]</span> <span class="t-cmd">Analyzing</span> and extracting insights</div>
+          <div class="t-line"><span class="t-time">[00:22]</span> <span class="t-success">✓ Report ready</span> — 2,400 words</div>
+          <div class="t-cursor">█</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== LIVE DEMO ====== -->
+<section class="demo" id="demo">
+  <div class="section-header">
+    <span class="section-tag">🚀 LIVE DEMO</span>
+    <h2>Try It <span class="gradient-text">Right Now</span></h2>
+    <p>Talk to our AI agent. No signup needed.</p>
+  </div>
+  <div class="demo-container">
+    <div class="chat-window">
+      <div class="chat-header">
+        <div class="chat-agent-info">
+          <div class="agent-avatar">⬡</div>
+          <div>
+            <div class="chat-agent-name">AgentX Assistant</div>
+            <div class="chat-agent-status"><span class="pulse-dot small"></span> Online</div>
+          </div>
+        </div>
+        <button class="btn-small" onclick="clearChat()">Clear</button>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="message bot-message">
+          <div class="msg-avatar">⬡</div>
+          <div class="msg-bubble">
+            Assalam o Alaikum! 👋 Main AgentX AI hoon. Aap mujhe koi bhi kaam batain — research, writing, analysis, coding ya kuch bhi. Main kar deta hoon! 🚀
+          </div>
+        </div>
+      </div>
+      <div class="quick-prompts">
+        <button class="quick-btn" onclick="sendQuick('Write a marketing email for my business')">📧 Marketing Email</button>
+        <button class="quick-btn" onclick="sendQuick('Analyze current AI trends in 2026')">📊 AI Trends</button>
+        <button class="quick-btn" onclick="sendQuick('Write Python code to sort a list')">💻 Write Code</button>
+        <button class="quick-btn" onclick="sendQuick('Create 5 Instagram captions about technology')">📱 Social Posts</button>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Ask your AI agent anything..." onkeydown="if(event.key==='Enter') sendMessage()" />
+        <button class="btn-send" onclick="sendMessage()" id="sendBtn">
+          <i class="fa fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+    <div class="demo-sidebar">
+      <div class="sidebar-card">
+        <h4>🔥 Agent Capabilities</h4>
+        <div class="capability-list">
+          <div class="cap-item"><i class="fa fa-check-circle"></i> Research & Analysis</div>
+          <div class="cap-item"><i class="fa fa-check-circle"></i> Content Writing</div>
+          <div class="cap-item"><i class="fa fa-check-circle"></i> Code Generation</div>
+          <div class="cap-item"><i class="fa fa-check-circle"></i> Social Media Posts</div>
+          <div class="cap-item"><i class="fa fa-check-circle"></i> Email Drafting</div>
+          <div class="cap-item"><i class="fa fa-check-circle"></i> Data Summarization</div>
+          <div class="cap-item"><i class="fa fa-check-circle"></i> Q&A & Explanations</div>
+          <div class="cap-item"><i class="fa fa-check-circle"></i> Translation</div>
+        </div>
+      </div>
+      <div class="sidebar-card">
+        <h4>📊 Live Stats</h4>
+        <div class="live-stat"><span>Queries Today</span><span class="live-num" id="queryCount">12,847</span></div>
+        <div class="live-stat"><span>Active Agents</span><span class="live-num">2,391</span></div>
+        <div class="live-stat"><span>Avg Response</span><span class="live-num">1.2s</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PRICING ====== -->
+<section class="pricing" id="pricing">
+  <div class="section-header">
+    <span class="section-tag">💰 PRICING</span>
+    <h2>Simple <span class="gradient-text">Pricing</span></h2>
+    <p>Choose the plan that fits your needs.</p>
+  </div>
+  <div class="pricing-grid" style="grid-template-columns: repeat(2, 1fr); max-width: 800px; margin: 0 auto;">
+    <div class="price-card featured">
+      <div class="price-badge">Most Popular</div>
+      <div class="price-plan">Pro</div>
+      <div class="price-amount"><span class="currency">$</span>29<span class="period">/mo</span></div>
+      <div class="price-desc">For power users & creators</div>
+      <ul class="price-features">
+        <li><i class="fa fa-check"></i> Unlimited Agents</li>
+        <li><i class="fa fa-check"></i> 10,000 tasks/month</li>
+        <li><i class="fa fa-check"></i> 100+ integrations</li>
+        <li><i class="fa fa-check"></i> Priority support</li>
+        <li><i class="fa fa-check"></i> Custom agents</li>
+        <li><i class="fa fa-check"></i> Full Analytics</li>
+      </ul>
+      <button class="btn-price">Start Pro Trial →</button>
+    </div>
+    <div class="price-card">
+      <div class="price-plan">Enterprise</div>
+      <div class="price-amount"><span class="currency">$</span>99<span class="period">/mo</span></div>
+      <div class="price-desc">For teams & businesses</div>
+      <ul class="price-features">
+        <li><i class="fa fa-check"></i> Everything in Pro</li>
+        <li><i class="fa fa-check"></i> Unlimited tasks</li>
+        <li><i class="fa fa-check"></i> White-label option</li>
+        <li><i class="fa fa-check"></i> Dedicated support</li>
+        <li><i class="fa fa-check"></i> Custom integrations</li>
+        <li><i class="fa fa-check"></i> SLA guarantee</li>
+      </ul>
+      <button class="btn-price-ghost">Contact Sales</button>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo"><span class="logo-icon">⬡</span><span class="logo-text">AgentX</span></div>
+      <p>The future of work is AI agents.<br/>We're building that future today.</p>
+      <div class="social-links">
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-github"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="#"><i class="fa-brands fa-discord"></i></a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h5>Product</h5>
+        <a href="#">Features</a>
+        <a href="#">Pricing</a>
+        <a href="#">Changelog</a>
+        <a href="#">Roadmap</a>
+      </div>
+      <div class="footer-col">
+        <h5>Developers</h5>
+        <a href="#">API Docs</a>
+        <a href="#">SDK</a>
+        <a href="#">Webhooks</a>
+        <a href="#">Status</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 AgentX. All rights reserved.</p>
+    <p>Privacy Policy · Terms of Service</p>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
